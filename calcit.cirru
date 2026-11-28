@@ -13,20 +13,18 @@
         'dbt $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro dbt (x)
             let
-                s $ cond
-                    string? x
-                    , x
-                  (number? x) (to-string x)
-                  (symbol? x) (to-string x)
-                  (tag? x) (to-string x)
-                  (bool? x) (to-string x)
-                  (nil? x) |
-                  true $ raise "|dbt expects a scalar literal; expressions are not evaluated"
+                s $ scalar-literal-text x
                 v $ if (starts-with? s |&) s $ str |& s
               quasiquote $ dbt:parse ~v
           :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr Buffer
+          :tests $ [] $ %{} 'TestEntry (:name |rejects-expressions)
+            :code $ quote $ assert= "|dbt expects a scalar literal; expressions are not evaluated"
+              try
+                macroexpand $ quote $ dbt (+ 1 2)
+                fn (message) message
+            :tags $ #{} :regression :unit
         'dbt:add $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn dbt:add (x y)
             decode-map-as
@@ -240,6 +238,19 @@
           :code $ quote $ def lib-path |/dylibs/libcalcit_dbt
           :examples $ []
           :schema $ quote String
+        'scalar-literal-text $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn scalar-literal-text (x)
+            cond
+                string? x
+                , x
+              (number? x) (to-string x)
+              (symbol? x) (to-string x)
+              (tag? x) (to-string x)
+              (bool? x) (to-string x)
+              (nil? x) |
+              true $ raise "|dbt expects a scalar literal; expressions are not evaluated"
+          :examples $ []
+          :schema $ quote $ Fn X (-> String) (:generics X) (:open :reflect)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns dbt.core
           :require
