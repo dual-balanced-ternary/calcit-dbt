@@ -14,12 +14,12 @@ ownership locally.
 
 ## 使用者影响 / User impact
 
-候选模块 `0.1.19` 配对正式 Calcit **0.58.1**；已发布的 `0.1.18` 配对 0.58.0，`0.1.17` 配对 0.57.0，`0.1.16` 配对 0.53.0，`0.1.15` 配对 0.52.0。
+候选模块 `0.1.20` 配对正式 Calcit **0.58.2**；已发布的 `0.1.19` 配对 0.58.1，已发布的 `0.1.18` 配对 0.58.0，`0.1.17` 配对 0.57.0，`0.1.16` 配对 0.53.0，`0.1.15` 配对 0.52.0。
 升级时使用对应 Calcit 版本并先构建本平台的动态库，
 再使用现有 Buffer API。当前 Snapshot 已符合官方格式。
 Rust crate 仍为 `0.1.1`，C-safe ABI 和数学结果保持兼容。
 
-Module candidate `0.1.19` targets Calcit **0.58.1**; released `0.1.18` targets 0.58.0, `0.1.17` targets 0.57.0, `0.1.16` targets 0.53.0, `0.1.15` targets 0.52.0.
+Module candidate `0.1.20` targets Calcit **0.58.2**; released `0.1.19` targets 0.58.1, released `0.1.18` targets 0.58.0, `0.1.17` targets 0.57.0, `0.1.16` targets 0.53.0, `0.1.15` targets 0.52.0.
 Use the matching Calcit version and build the dylib for your platform
 before using the existing Buffer API. The current Snapshot already follows the canonical format. Rust crate `0.1.1` keeps the same C-safe ABI and
 arithmetic results.
